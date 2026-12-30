@@ -12,4 +12,7 @@ Evidence and decisions behind the rules are in [`skills/STYLE_NOTES.md`](skills/
 
 ## How to use
 
-Copy a skill folder into `.cursor/skills/` in a project for Cursor. For other agents, reference the skill from `AGENTS.md` or `CLAUDE.md`.
+Run `./install.sh /path/to/project` to copy `AGENTS.md`, `CLAUDE.md`, and the skills into that project.
+`CLAUDE.md` only imports `AGENTS.md`, so edit `AGENTS.md` when the shared instructions change.
+The installer refuses to overwrite existing files; re-run with `--force` to back them up and replace them.
+Claude Code reads `CLAUDE.md` and `.claude/skills/`. Grok reads `AGENTS.md` and `CLAUDE.md`, and finds the skills under `.grok/skills/`, `.agents/skills/`, and `.claude/skills/`.
