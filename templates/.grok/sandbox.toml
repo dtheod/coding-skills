@@ -1,0 +1,26 @@
+# Launch with: grok --sandbox ds-guarded
+# install.sh replaces __PROJECT_ROOT__ and __HOME__.
+# read_only entries must be absolute directory paths. Re-run the installer,
+# or edit these paths, if the project moves.
+#
+# RAW DATA PATHS (default: data/raw/)
+# If this project keeps original files elsewhere, replace the data/raw entry.
+# Example for flight-ranking: list the project data/train.parquet and
+# data/test.parquet directories' parent files as separate read_only paths.
+# read_only is a literal path, not a glob. For a single file, name that file.
+
+[profiles.ds-guarded]
+extends = "workspace"
+restrict_network = false
+
+read_only = [
+  "__PROJECT_ROOT__/data/raw",
+  "__PROJECT_ROOT__/.claude",
+  "__PROJECT_ROOT__/.grok",
+]
+
+deny = [
+  "**/.env",
+  "**/*.pem",
+  "__HOME__/.ssh",
+]
