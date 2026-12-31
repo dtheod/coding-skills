@@ -1,0 +1,18 @@
+# Merge into ~/.grok/config.toml. Do not copy this file into a project.
+# Project .grok/config.toml only contributes permission rules.
+# permission_mode, sandbox defaults, and shell environment policy are user-level.
+
+[ui]
+permission_mode = "ask"
+remember_tool_approvals = false
+
+# Optional. If you set this, every Grok project needs a ds-guarded profile.
+# A simpler choice is to leave this section out and start Grok with
+# grok --sandbox ds-guarded only in configured projects.
+# [sandbox]
+# profile = "ds-guarded"
+# auto_allow_bash = false
+
+[shell_environment_policy]
+inherit = "all"
+ignore_default_excludes = false

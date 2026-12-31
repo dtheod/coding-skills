@@ -1,0 +1,42 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        stages: [pre-commit, pre-push]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: block-data-and-outputs
+        name: Block data, output and tracking files
+        entry: "Do not commit files from data/, outputs/, models/ or MLflow."
+        language: fail
+        files: ^(data|outputs|models|mlruns|tuner_runs|multirun)/
+        exclude: (^|/)\.gitkeep$
+
+      - id: block-artifacts-and-secrets
+        name: Block datasets, model artifacts and secret files
+        entry: "Do not commit dataset, model or secret files."
+        language: fail
+        files: '(?i)(\.(parquet|feather|arrow|csv|tsv|pkl|pickle|joblib|h5|hdf5|onnx|pt|pth|ckpt|safetensors|sqlite|db)|(^|/)\.env(\.[^/]*)?|(^|/)kaggle\.json|\.pem)$'
+        exclude: '(^|/)\.env\.example$'
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+        args: [--check]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.15.0
+    hooks:
+      - id: mypy

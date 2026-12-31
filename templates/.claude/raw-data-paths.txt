@@ -1,0 +1,12 @@
+RAW DATA PATHS for .claude/settings.json
+Default: data/raw/
+
+Claude permission paths use /data/raw/** (project-relative).
+Claude sandbox paths use ./data/raw (also project-relative).
+
+If this project keeps original files elsewhere, replace those two entries.
+Example for flight-ranking:
+  Edit(/data/train.parquet)
+  Edit(/data/test.parquet)
+  denyWrite: ./data/train.parquet and ./data/test.parquet
+Do not protect all of data/ when the project writes samples under data/sample/.

@@ -1,0 +1,17 @@
+# Guardrails additions. install.sh appends any missing lines.
+# RAW DATA PATHS (default: data/raw/)
+# If original files live elsewhere, ignore those paths too.
+# Example for flight-ranking: data/train.parquet and data/test.parquet.
+data/raw/
+data/sample/
+outputs/
+models/
+mlruns/
+mlflow.db
+tuner_runs/
+multirun/
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem

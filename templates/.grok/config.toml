@@ -1,0 +1,57 @@
+# Project Grok permissions. Grok also reads .claude/settings.json; matching rules are merged.
+# install.sh replaces __HOME__ with the installing user's home directory.
+# Grok treats ~/ and // as literal text, so home paths must be absolute.
+#
+# RAW DATA PATHS (default: data/raw/)
+# If this project keeps original files elsewhere, replace every data/raw entry.
+# Example for flight-ranking: Edit(./data/train.parquet) and Edit(./data/test.parquet).
+# Do not protect all of data/ when the project writes samples under data/sample/.
+
+[permission]
+deny = [
+  "Read(**/.env)",
+  "Read(**/.env.*)",
+  "Read(**/kaggle.json)",
+  "Read(**/*.pem)",
+  "Read(__HOME__/.ssh/**)",
+  "Read(__HOME__/.aws/**)",
+  "Edit(./data/raw/**)",
+  "Bash(git push --force *)",
+  "Bash(git push --force-with-lease *)",
+  "Bash(git push -f *)",
+  "Bash(git push * main)",
+  "Bash(git push * master)",
+  "Bash(git reset --hard *)",
+  "Bash(git clean *)",
+  "Bash(git add -f *)",
+  "Bash(git add --force *)",
+  "Bash(gh pr merge *)",
+  "Bash(sudo *)",
+]
+
+ask = [
+  "Bash(rm *)",
+  "Bash(git push *)",
+  "Bash(uv add *)",
+  "Bash(uv remove *)",
+  "Bash(uv pip install *)",
+  "Bash(pip install *)",
+  "Bash(pip3 install *)",
+  "Bash(python -m pip install *)",
+  "Bash(make train *)",
+  "Bash(make tune *)",
+  "Bash(make all *)",
+  "Bash(make holdout *)",
+  "Bash(make clean *)",
+  "Bash(uv run python -m src.train_model *)",
+  "Edit(./pyproject.toml)",
+  "Edit(./uv.lock)",
+  "Edit(./.gitignore)",
+  "Edit(./.pre-commit-config.yaml)",
+  "Edit(./.claude/**)",
+  "Edit(./.grok/**)",
+  "Edit(./.github/**)",
+  "Edit(./AGENTS.md)",
+  "Edit(./CLAUDE.md)",
+  "WebFetch",
+]
